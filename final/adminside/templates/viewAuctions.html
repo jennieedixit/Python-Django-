@@ -1,0 +1,33 @@
+{% extends "adminBase.html" %}
+{% block title %}Images{% endblock title %}
+{% block container %}
+<h2 align="center" class="py-4">View Auctions</h2>
+<div class="row mx-3">
+    <div class="col-md-12">
+        <table border="1" class="table table-hover text-center">
+            <tr class="bg-dark text-light">
+                <th>Auction ID</th>
+                <th>Image Name</th>
+                <th>User Name</th>
+                <th>Auction Amount</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Image</th>
+            </tr>
+            {% for a in auction %}
+            <tr>
+                <td>{{a.auctionid}}</td>
+                <td>{{a.imageid.imagename}}</td>
+                <td>{{a.userid.username}}</td>
+                <td>{{a.auctionamount}}</td>
+                <td>{{a.startdate}}</td>
+                <td>{{a.enddate}}</td>
+                <td>
+                    <img src="{{a.imageid.imageurl.url}}" class="image-rounded" style="height: 75px; width: 75px;" alt="">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

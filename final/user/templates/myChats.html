@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}My Chats{% endblock  %}
+{% block container %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 user-list-container">
+            <div id="user" class="user-list mt-5 ms-5">
+                <!-- User list will be loaded here -->
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div id="chat-container" class="chat-container">
+                <div class="chat-header">
+                    Chat Messages
+                </div>
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="message" placeholder="Type your message here...">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock  %}
+
+{% block end %}
+    <script>
+        var uid=-1;
+        function loadchatUsers()
+        {
+            $.ajax({
+                url:"{% url  'loadusers' %}",
+                success:function(res){
+                    $("#user").html(res);
+                }
+            });
+        }
+        $(document).ready(function() {
+            setInterval(function() {
+                loadchatUsers();
+                }, 1000);
+        });
+        //setTimeout(loadchatUsers(), 1000);
+
+        function loadchatMessages(x)
+        {
+            $.ajax({
+                url: "{% url 'loadchat' %}?rid=" + x,   
+                type: "GET",
+                success: function (data) {
+                    $("#chat-messages").html(data);
+                }
+            });
+        }
+        function loadChat(x)
+        {
+            uid = x;
+            setInterval(function() {
+            loadchatMessages(x);
+            }, 1000);
+        }
+        function sendMessage(){
+
+            if(uid!=-1){
+                var message = $("#message").val();
+                $("#message").val("");
+                $.ajax({
+                    url: "{% url 'sendMessage' %}",
+                    type: "POST",
+                    data: {
+                        message: message,
+                        rid: uid,
+                        csrfmiddlewaretoken: '{{ csrf_token }}'
+                    }
+                });
+            }
+        }
+    </script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #071838;
+        margin: 0;
+        padding: 0;
+    }
+    .chat-container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: #0a1f4d; /* Adjusted to match the theme */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    }
+    .chat-header {
+        background: linear-gradient(45deg,rgba(89,15,135,0.9)0,rgba(255,0,118,0.9)100%); /* Gradient header */
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 1.5em;
+    }
+    .chat-messages {
+        padding: 20px;
+        max-height: 400px;
+        overflow-y: auto;
+        background-color: #0d274f;
+    }
+    .message {
+        margin-bottom: 10px;
+        font-size: 14px;
+        line-height: 1.5;
+        padding: 10px;
+        border-radius: 5px;
+        max-width: 100%;
+    }
+    .message.sent {
+    background: #1e5f8b; /* Sent message color matching the theme */
+    color: white;
+    align-self: flex-end;
+    text-align: right;
+    }
+    .message.received {
+    background: #163d63; /* Received message color matching the theme */
+    color: white;
+    align-self: flex-start;
+    }
+    .chat-input {
+    display: flex;
+    padding: 10px;
+    background: #0a1f4d; /* Matches the theme */
+    border-top: 1px solid #ddd;
+    }
+    .chat-input input {
+        flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 10px;
+    background-color: #163d63; /* Matches the theme */
+    color: white;
+    }
+    .chat-input button {
+        padding: 10px 20px;
+        background:linear-gradient(45deg,rgba(89,15,135,0.9)0,rgba(255,0,118,0.9)100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .chat-input button:hover {
+        background: linear-gradient(45deg,rgba(63, 4, 101, 0.9)0,rgba(226, 81, 149, 0.9)100%);
+    }
+</style>
+{% endblock  %}

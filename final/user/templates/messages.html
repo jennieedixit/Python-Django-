@@ -1,0 +1,20 @@
+{% for m in messages %}
+   
+
+    {% if m.senderid.userid == request.session.uid %}
+        <div class="message sent">
+            {{m.message}}  
+            <img src="{{m.senderid.profilepic.url}}" style="border-radius: 50%; width: 30px; height: 30px;"> 
+             
+        </div>
+        
+    {% else %}
+            <div class="message received">
+                
+                <img src="{{m.senderid.profilepic.url}}" style="border-radius: 50%; width: 30px; height: 30px;"> 
+                {{m.message}}
+            </div>
+            
+    {% endif %}
+ 
+{% endfor %}

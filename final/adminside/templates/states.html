@@ -1,0 +1,58 @@
+{% extends "adminBase.html" %}
+{% block title %}State{% endblock title %}
+{% block container %}
+<div class="row mx-3">
+    <div class="col-md-12">
+        <form method="post" class="border border-1 p-3">{% csrf_token %}
+            <div id="errmsg" name="errmsg"></div>
+            <h2 class="text-center mb-3">Add State</h2>
+            <div class="mb-3">
+                <label class="fs-4 mb-3" for="txtStateName">Enter State Name</label>
+                <input type="text" name="txtStateName" onblur="valcname();" id="txtStateName" class="form-control">
+            </div>
+            <div class="d-flex justify-content-evenly">
+                <input type="submit" class="w-25 btn btn-dark" name="btnAddState" value="Add State">
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row p-4">
+<table border="1" class="table table-hover text-center">
+    <tr class="bg-dark text-light">
+        <th>State ID</th>
+        <th>State Name</th>
+        <th>Operations</th>
+    </tr>
+    {% for s in state %}
+    <tr>
+        <td>{{s.stateid}}</td>
+        <td>{{s.statename}}</td>
+        <td>
+            <a style="text-decoration: none;" class="text-dark mx-2" href="{% url 'delState' %}?id={{s.stateid}}"><img src="../static/admin/images/delete.jpg" style="height: 20px;width: 20px;" alt=""></a>
+            <a style="text-decoration: none;" class="text-dark mx-2" href="{% url 'updStates' %}?id={{s.stateid}}"><img src="../static/admin/images/edit.jpg" style="height: 20px;width: 20px;" alt=""></a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+<script type="text/javascript">
+    function valcname()
+    {
+        cname=document.getElementById("txtStateName").value;
+        patt=/^[A-Za-z,-: ]{3,50}$/;
+        if(patt.test(cname))
+        {
+            document.getElementById("errmsg").setAttribute("class","alert alert-success");
+            document.getElementById("errmsg").innerHTML="Values are correct.";
+            return true;
+        }
+        else
+        {
+            document.getElementById("errmsg").setAttribute("class","alert alert-danger");
+            document.getElementById("errmsg").innerHTML="Enter minimum 3 and maximum 15 characters only.";
+            document.getElementById("txtStateName").focus();
+            return false;
+        }
+    }
+</script>
+{% endblock %}

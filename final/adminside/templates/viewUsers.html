@@ -1,0 +1,41 @@
+{% extends "adminBase.html" %}
+{% block title %}Users{% endblock title %}
+{% block container %}
+<h2 align="center" class="py-4">View Users</h2>
+<div class="row mx-3">
+    <div class="col-md-12">
+        <table border="1" class="table table-hover text-center">
+            <tr class="bg-dark text-light">
+                <th>User ID</th>
+                <th>User Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Gender</th>
+                <th>City</th>
+                <th>Identity</th>
+                <th>Profile Pic</th>
+            </tr>
+            {% for u in user %}
+            <tr>
+                <td>{{u.userid}}</td>
+                <td>{{u.username}}</td>
+                <td>{{u.email}}</td>
+                <td>{{u.phone}}</td>
+                <td>{{u.gender}}</td>
+                <td>{{u.cityid.cityname}}</td>
+                <td>
+                    {% if u.identity %}
+                    Photographer
+                    {% else %}
+                    User
+                    {% endif %}
+                </td>
+                <td>
+                    <img src="{{u.profilepic.url}}" class="image-rounded" style="height: 50px; width: 50px;" alt="">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form enctype="multipart/form-data">
+          <h:panelGrid columns="2">
+            <h:outputLabel value="Title" /><h:inputText value="#{bookBean.book.title}"/>
+            <h:outputLabel value="Author" /><h:inputText value="#{bookBean.book.author}"/>
+            <h:outputLabel value="Price" /><h:inputText value="#{bookBean.book.price}"/>
+            
+            <h:outputLabel value="Photo:" />
+            <h:inputFile value="#{bookBean.file}" />
+          </h:panelGrid>
+          <h:commandButton value="Save" action="#{bookBean.save}" />
+          <h:commandButton value="New" action="#{bookBean.newBook}" />`
+
+         <h3>Books</h3>
+    <h:dataTable value="#{bookBean.books}" var="b">
+        <h:column>
+            <f:facet name="header">Photo</f:facet>
+            <h:panelGroup>
+                <img src="http://localhost:8080/jswProjwect/uploades/#{b.photo}"/>
+
+            </h:panelGroup>
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Title</f:facet>
+            #{b.title}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Author</f:facet>
+            #{b.author}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Price</f:facet>
+            #{b.price}
+        </h:column>
+
+        <h:column>
+            <h:commandButton value="Edit" action="#{bookBean.edit(b)}"/>
+            <h:commandButton value="Delete" action="#{bookBean.delete(b.id)}"
+                             onclick="if(!confirm('Delete?')) return false;"/>
+        </h:column>
+    </h:dataTable>
+                 </h:form>
+        
+      </h:body>
+
+</html>

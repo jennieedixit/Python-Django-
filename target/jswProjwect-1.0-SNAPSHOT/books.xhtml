@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+   <h:body>
+    <h:form>
+      <h:dataTable value="#{bookBean.books}" var="b">
+        <h:column><f:facet name="header">Title</f:facet>#{b.title}</h:column>
+        <h:column><f:facet name="header">Author</f:facet>#{b.author}</h:column>
+        <h:column><f:facet name="header">Price</f:facet>#{b.price}</h:column>
+      </h:dataTable>
+
+      <h:panelGroup rendered="#{request.isUserInRole('admin')}">
+        <h:link outcome="adminBooks" value="Manage Books (Admin)" />
+        <h:link outcome="users" value="View Users (Admin)" />
+      </h:panelGroup>
+
+      <h:commandLink value="Logout" action="#{authBean.logout}"/>
+    </h:form>
+  </h:body>
+</html>

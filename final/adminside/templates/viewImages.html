@@ -1,0 +1,41 @@
+{% extends "adminBase.html" %}
+{% block title %}Images{% endblock title %}
+{% block container %}
+<h2 align="center" class="py-4">View Images</h2>
+<div class="row mx-3">
+    <div class="col-md-12">
+        <table border="1" class="table table-hover text-center">
+            <tr class="bg-dark text-light">
+                <th>Image ID</th>
+                <th>Image Name</th>
+                <th>Free/Paid</th>
+                <th>MRP</th>
+                <th>Discount</th>
+                <th>Sub-Category</th>
+                <th>Desciption</th>
+                <th>Image</th>
+            </tr>
+            {% for i in image %}
+            <tr>
+                <td>{{i.imageid}}</td>
+                <td>{{i.imagename}}</td>
+                <td>
+                    {% if i.freePaid %}
+                    Paid
+                    {% else %}
+                    Free
+                    {% endif %}
+                </td>
+                <td>{{i.mrp}}</td>
+                <td>{{i.discount}}</td>
+                <td>{{i.subcategoryid.subcategoryname}}</td>
+                <td>{{i.description}}</td>
+                <td>
+                    <img src="{{i.imageurl.url}}" class="image-rounded" style="height: 75px; width: 75px;" alt="">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}
